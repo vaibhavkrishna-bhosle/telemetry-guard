@@ -1,0 +1,21 @@
+# Runtime
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+matplotlib>=3.8
+joblib>=1.3
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+streamlit>=1.40
+altair>=5.0
+httpx>=0.27
+
+# torch powers the LSTM sequence model. If it is unavailable,
+# src/models/sequence.py falls back to a scikit-learn model automatically --
+# remove this line in that case. The Dockerfile installs the CPU-only build.
+torch>=2.2
+
+# Development / CI
+pytest>=8.0
+ruff>=0.6

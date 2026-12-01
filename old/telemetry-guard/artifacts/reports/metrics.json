@@ -1,0 +1,1793 @@
+{
+  "model_version": "7b50fb5da8d6",
+  "protocol": {
+    "split": "chronological per stream, gap = window_size",
+    "window_size": 64,
+    "stride": 16,
+    "test_size": 0.2,
+    "ambiguous_window_rule": "0 < anomalous fraction < 0.25 excluded from 'windows' metrics; 'windows_all' keeps them with the any-step labeling rule",
+    "test_sets": [
+      "future",
+      "new_satellite",
+      "shifted_incidents"
+    ]
+  },
+  "sequence_backend": "torch",
+  "accuracy": 0.9887005649717514,
+  "macro_f1": 0.9845931102852754,
+  "per_class": {
+    "normal": {
+      "precision": 0.9978118161925602,
+      "recall": 1.0,
+      "f1": 0.9989047097480832,
+      "support": 456
+    },
+    "fault": {
+      "precision": 0.9587628865979382,
+      "recall": 0.9893617021276596,
+      "f1": 0.9738219895287958,
+      "support": 188
+    },
+    "attack": {
+      "precision": 0.9957264957264957,
+      "recall": 0.966804979253112,
+      "f1": 0.9810526315789474,
+      "support": 241
+    }
+  },
+  "confusion_matrix": [
+    [
+      456,
+      0,
+      0
+    ],
+    [
+      1,
+      186,
+      1
+    ],
+    [
+      0,
+      8,
+      233
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "normal",
+    "fault",
+    "attack"
+  ],
+  "mean_confidence": 0.9783824524350523,
+  "test_sets": {
+    "future": {
+      "windows": {
+        "majority": {
+          "n": 885,
+          "accuracy": 0.5152542372881356,
+          "macro_precision": 0.17175141242937852,
+          "macro_recall": 0.3333333333333333,
+          "macro_f1": 0.22669649515287102,
+          "anomaly_detection_recall": 0.0,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.5152542372881356,
+              "recall": 1.0,
+              "f1": 0.680089485458613,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 188
+            },
+            "attack": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 241
+            }
+          },
+          "confusion_matrix": [
+            [
+              456,
+              0,
+              0
+            ],
+            [
+              188,
+              0,
+              0
+            ],
+            [
+              241,
+              0,
+              0
+            ]
+          ]
+        },
+        "lean_stat_rule": {
+          "n": 885,
+          "accuracy": 0.6689265536723163,
+          "macro_precision": 0.7156842281576541,
+          "macro_recall": 0.5553618198404991,
+          "macro_f1": 0.5398951886094074,
+          "anomaly_detection_recall": 0.5920745920745921,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.722662440570523,
+              "recall": 1.0,
+              "f1": 0.8390064397424103,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.424390243902439,
+              "recall": 0.4627659574468085,
+              "f1": 0.44274809160305345,
+              "support": 188
+            },
+            "attack": {
+              "precision": 1.0,
+              "recall": 0.2033195020746888,
+              "f1": 0.33793103448275863,
+              "support": 241
+            }
+          },
+          "confusion_matrix": [
+            [
+              456,
+              0,
+              0
+            ],
+            [
+              101,
+              87,
+              0
+            ],
+            [
+              74,
+              118,
+              49
+            ]
+          ]
+        },
+        "behaviour_rules": {
+          "n": 885,
+          "accuracy": 0.8790960451977401,
+          "macro_precision": 0.8778151828094791,
+          "macro_recall": 0.8278302580854007,
+          "macro_f1": 0.847166168252274,
+          "anomaly_detection_recall": 0.8414918414918415,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.8702290076335878,
+              "recall": 1.0,
+              "f1": 0.9306122448979591,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.7682926829268293,
+              "recall": 0.6702127659574468,
+              "f1": 0.7159090909090909,
+              "support": 188
+            },
+            "attack": {
+              "precision": 0.9949238578680203,
+              "recall": 0.8132780082987552,
+              "f1": 0.8949771689497716,
+              "support": 241
+            }
+          },
+          "confusion_matrix": [
+            [
+              456,
+              0,
+              0
+            ],
+            [
+              61,
+              126,
+              1
+            ],
+            [
+              7,
+              38,
+              196
+            ]
+          ]
+        },
+        "sequence_only": {
+          "n": 885,
+          "accuracy": 0.7830508474576271,
+          "macro_precision": 0.8021413024782017,
+          "macro_recall": 0.7010544334114471,
+          "macro_f1": 0.7285929827515022,
+          "anomaly_detection_recall": 0.668997668997669,
+          "false_alarm_rate": 0.017543859649122806,
+          "per_class": {
+            "normal": {
+              "precision": 0.7593220338983051,
+              "recall": 0.9824561403508771,
+              "f1": 0.8565965583173997,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.7946428571428571,
+              "recall": 0.4734042553191489,
+              "f1": 0.5933333333333334,
+              "support": 188
+            },
+            "attack": {
+              "precision": 0.8524590163934426,
+              "recall": 0.6473029045643154,
+              "f1": 0.7358490566037735,
+              "support": 241
+            }
+          },
+          "confusion_matrix": [
+            [
+              448,
+              8,
+              0
+            ],
+            [
+              72,
+              89,
+              27
+            ],
+            [
+              70,
+              15,
+              156
+            ]
+          ]
+        },
+        "fusion": {
+          "n": 885,
+          "accuracy": 0.9887005649717514,
+          "macro_precision": 0.9841003995056647,
+          "macro_recall": 0.9853888937935906,
+          "macro_f1": 0.9845931102852754,
+          "anomaly_detection_recall": 0.9976689976689976,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.9978118161925602,
+              "recall": 1.0,
+              "f1": 0.9989047097480832,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.9587628865979382,
+              "recall": 0.9893617021276596,
+              "f1": 0.9738219895287958,
+              "support": 188
+            },
+            "attack": {
+              "precision": 0.9957264957264957,
+              "recall": 0.966804979253112,
+              "f1": 0.9810526315789474,
+              "support": 241
+            }
+          },
+          "confusion_matrix": [
+            [
+              456,
+              0,
+              0
+            ],
+            [
+              1,
+              186,
+              1
+            ],
+            [
+              0,
+              8,
+              233
+            ]
+          ]
+        }
+      },
+      "windows_all": {
+        "majority": {
+          "n": 988,
+          "accuracy": 0.46153846153846156,
+          "macro_precision": 0.15384615384615385,
+          "macro_recall": 0.3333333333333333,
+          "macro_f1": 0.21052631578947367,
+          "anomaly_detection_recall": 0.0,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.46153846153846156,
+              "recall": 1.0,
+              "f1": 0.631578947368421,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 240
+            },
+            "attack": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 292
+            }
+          },
+          "confusion_matrix": [
+            [
+              456,
+              0,
+              0
+            ],
+            [
+              240,
+              0,
+              0
+            ],
+            [
+              292,
+              0,
+              0
+            ]
+          ]
+        },
+        "lean_stat_rule": {
+          "n": 988,
+          "accuracy": 0.6174089068825911,
+          "macro_precision": 0.6939429124334785,
+          "macro_recall": 0.5351027397260274,
+          "macro_f1": 0.5041560027050941,
+          "anomaly_detection_recall": 0.5620300751879699,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.6618287373004355,
+              "recall": 1.0,
+              "f1": 0.7965065502183406,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.42,
+              "recall": 0.4375,
+              "f1": 0.42857142857142855,
+              "support": 240
+            },
+            "attack": {
+              "precision": 1.0,
+              "recall": 0.1678082191780822,
+              "f1": 0.2873900293255132,
+              "support": 292
+            }
+          },
+          "confusion_matrix": [
+            [
+              456,
+              0,
+              0
+            ],
+            [
+              135,
+              105,
+              0
+            ],
+            [
+              98,
+              145,
+              49
+            ]
+          ]
+        },
+        "behaviour_rules": {
+          "n": 988,
+          "accuracy": 0.812753036437247,
+          "macro_precision": 0.8323546962644707,
+          "macro_recall": 0.7635844748858447,
+          "macro_f1": 0.782697668738749,
+          "anomaly_detection_recall": 0.7518796992481203,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.7755102040816326,
+              "recall": 1.0,
+              "f1": 0.8735632183908046,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.7263157894736842,
+              "recall": 0.575,
+              "f1": 0.641860465116279,
+              "support": 240
+            },
+            "attack": {
+              "precision": 0.9952380952380953,
+              "recall": 0.7157534246575342,
+              "f1": 0.8326693227091634,
+              "support": 292
+            }
+          },
+          "confusion_matrix": [
+            [
+              456,
+              0,
+              0
+            ],
+            [
+              101,
+              138,
+              1
+            ],
+            [
+              31,
+              52,
+              209
+            ]
+          ]
+        },
+        "sequence_only": {
+          "n": 988,
+          "accuracy": 0.7408906882591093,
+          "macro_precision": 0.7783782395529154,
+          "macro_recall": 0.6781512857486182,
+          "macro_f1": 0.6972663158531422,
+          "anomaly_detection_recall": 0.631578947368421,
+          "false_alarm_rate": 0.017543859649122806,
+          "per_class": {
+            "normal": {
+              "precision": 0.6956521739130435,
+              "recall": 0.9824561403508771,
+              "f1": 0.8145454545454546,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.7925925925925926,
+              "recall": 0.44583333333333336,
+              "f1": 0.5706666666666667,
+              "support": 240
+            },
+            "attack": {
+              "precision": 0.84688995215311,
+              "recall": 0.6061643835616438,
+              "f1": 0.7065868263473054,
+              "support": 292
+            }
+          },
+          "confusion_matrix": [
+            [
+              448,
+              8,
+              0
+            ],
+            [
+              101,
+              107,
+              32
+            ],
+            [
+              95,
+              20,
+              177
+            ]
+          ]
+        },
+        "fusion": {
+          "n": 988,
+          "accuracy": 0.951417004048583,
+          "macro_precision": 0.9473587603814826,
+          "macro_recall": 0.9407534246575343,
+          "macro_f1": 0.9433132313060627,
+          "anomaly_detection_recall": 0.9661654135338346,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.9620253164556962,
+              "recall": 1.0,
+              "f1": 0.9806451612903225,
+              "support": 456
+            },
+            "fault": {
+              "precision": 0.9024390243902439,
+              "recall": 0.925,
+              "f1": 0.9135802469135802,
+              "support": 240
+            },
+            "attack": {
+              "precision": 0.9776119402985075,
+              "recall": 0.8972602739726028,
+              "f1": 0.9357142857142857,
+              "support": 292
+            }
+          },
+          "confusion_matrix": [
+            [
+              456,
+              0,
+              0
+            ],
+            [
+              12,
+              222,
+              6
+            ],
+            [
+              6,
+              24,
+              262
+            ]
+          ]
+        }
+      },
+      "class_counts_clean": {
+        "normal": 456,
+        "fault": 188,
+        "attack": 241
+      },
+      "calibration": {
+        "ece": 0.010318112536699203,
+        "brier": 0.025699560023429185,
+        "mean_confidence": 0.9783824524350523,
+        "reliability": [
+          {
+            "bin": [
+              0.5,
+              0.6000000000000001
+            ],
+            "n": 8,
+            "mean_confidence": 0.5367997191792887,
+            "accuracy": 0.875
+          },
+          {
+            "bin": [
+              0.6000000000000001,
+              0.7000000000000001
+            ],
+            "n": 1,
+            "mean_confidence": 0.64157608086584,
+            "accuracy": 1.0
+          },
+          {
+            "bin": [
+              0.7000000000000001,
+              0.8
+            ],
+            "n": 8,
+            "mean_confidence": 0.7285799250112743,
+            "accuracy": 1.0
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "n": 26,
+            "mean_confidence": 0.8774074979007831,
+            "accuracy": 0.9615384615384616
+          },
+          {
+            "bin": [
+              0.9,
+              1.0
+            ],
+            "n": 842,
+            "mean_confidence": 0.9884694325715089,
+            "accuracy": 0.9904988123515439
+          }
+        ]
+      },
+      "events": {
+        "all": {
+          "n_incidents": 74,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.9324324324324325,
+          "median_delay_steps": 17.25
+        },
+        "drift": {
+          "n_incidents": 7,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.8571428571428571,
+          "median_delay_steps": 24.25
+        },
+        "dropout": {
+          "n_incidents": 7,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.7142857142857143,
+          "median_delay_steps": 15.5
+        },
+        "injection": {
+          "n_incidents": 4,
+          "detected_frac": 1.0,
+          "type_correct_frac": 1.0,
+          "median_delay_steps": 16.0
+        },
+        "noise_spike": {
+          "n_incidents": 11,
+          "detected_frac": 1.0,
+          "type_correct_frac": 1.0,
+          "median_delay_steps": 16.5
+        },
+        "replay": {
+          "n_incidents": 22,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.9545454545454546,
+          "median_delay_steps": 15.5
+        },
+        "spoofing": {
+          "n_incidents": 14,
+          "detected_frac": 1.0,
+          "type_correct_frac": 1.0,
+          "median_delay_steps": 15.75
+        },
+        "stuck_at": {
+          "n_incidents": 9,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.8888888888888888,
+          "median_delay_steps": 19.0
+        },
+        "false_alarm_episodes": 0,
+        "false_alarms_per_10k_normal_steps": 0.0
+      }
+    },
+    "new_satellite": {
+      "windows": {
+        "majority": {
+          "n": 825,
+          "accuracy": 0.4703030303030303,
+          "macro_precision": 0.15676767676767675,
+          "macro_recall": 0.3333333333333333,
+          "macro_f1": 0.21324539708711185,
+          "anomaly_detection_recall": 0.0,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.4703030303030303,
+              "recall": 1.0,
+              "f1": 0.6397361912613355,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 189
+            },
+            "attack": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 248
+            }
+          },
+          "confusion_matrix": [
+            [
+              388,
+              0,
+              0
+            ],
+            [
+              189,
+              0,
+              0
+            ],
+            [
+              248,
+              0,
+              0
+            ]
+          ]
+        },
+        "lean_stat_rule": {
+          "n": 825,
+          "accuracy": 0.5951515151515151,
+          "macro_precision": 0.6716003632528708,
+          "macro_recall": 0.5069265188985841,
+          "macro_f1": 0.4640870682307061,
+          "anomaly_detection_recall": 0.631578947368421,
+          "false_alarm_rate": 0.01288659793814433,
+          "per_class": {
+            "normal": {
+              "precision": 0.7040441176470589,
+              "recall": 0.9871134020618557,
+              "f1": 0.8218884120171673,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.3107569721115538,
+              "recall": 0.4126984126984127,
+              "f1": 0.35454545454545455,
+              "support": 189
+            },
+            "attack": {
+              "precision": 1.0,
+              "recall": 0.12096774193548387,
+              "f1": 0.2158273381294964,
+              "support": 248
+            }
+          },
+          "confusion_matrix": [
+            [
+              383,
+              5,
+              0
+            ],
+            [
+              111,
+              78,
+              0
+            ],
+            [
+              50,
+              168,
+              30
+            ]
+          ]
+        },
+        "behaviour_rules": {
+          "n": 825,
+          "accuracy": 0.8654545454545455,
+          "macro_precision": 0.873051978911688,
+          "macro_recall": 0.8264706719007794,
+          "macro_f1": 0.842424870342914,
+          "anomaly_detection_recall": 0.8306636155606407,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.8398268398268398,
+              "recall": 1.0,
+              "f1": 0.9129411764705883,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.7844311377245509,
+              "recall": 0.6931216931216931,
+              "f1": 0.7359550561797753,
+              "support": 189
+            },
+            "attack": {
+              "precision": 0.9948979591836735,
+              "recall": 0.7862903225806451,
+              "f1": 0.8783783783783784,
+              "support": 248
+            }
+          },
+          "confusion_matrix": [
+            [
+              388,
+              0,
+              0
+            ],
+            [
+              57,
+              131,
+              1
+            ],
+            [
+              17,
+              36,
+              195
+            ]
+          ]
+        },
+        "sequence_only": {
+          "n": 825,
+          "accuracy": 0.7418181818181818,
+          "macro_precision": 0.738333282296402,
+          "macro_recall": 0.6936299135057588,
+          "macro_f1": 0.7060464284960757,
+          "anomaly_detection_recall": 0.7185354691075515,
+          "false_alarm_rate": 0.08505154639175258,
+          "per_class": {
+            "normal": {
+              "precision": 0.7426778242677824,
+              "recall": 0.9149484536082474,
+              "f1": 0.8198614318706697,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.6167664670658682,
+              "recall": 0.544973544973545,
+              "f1": 0.5786516853932584,
+              "support": 189
+            },
+            "attack": {
+              "precision": 0.8555555555555555,
+              "recall": 0.6209677419354839,
+              "f1": 0.719626168224299,
+              "support": 248
+            }
+          },
+          "confusion_matrix": [
+            [
+              355,
+              27,
+              6
+            ],
+            [
+              66,
+              103,
+              20
+            ],
+            [
+              57,
+              37,
+              154
+            ]
+          ]
+        },
+        "fusion": {
+          "n": 825,
+          "accuracy": 0.9890909090909091,
+          "macro_precision": 0.9857382000936111,
+          "macro_recall": 0.9870640609887921,
+          "macro_f1": 0.9862959245279276,
+          "anomaly_detection_recall": 0.9977116704805492,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.9974293059125964,
+              "recall": 1.0,
+              "f1": 0.9987129987129987,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.9639175257731959,
+              "recall": 0.9894179894179894,
+              "f1": 0.9765013054830287,
+              "support": 189
+            },
+            "attack": {
+              "precision": 0.9958677685950413,
+              "recall": 0.9717741935483871,
+              "f1": 0.9836734693877551,
+              "support": 248
+            }
+          },
+          "confusion_matrix": [
+            [
+              388,
+              0,
+              0
+            ],
+            [
+              1,
+              187,
+              1
+            ],
+            [
+              0,
+              7,
+              241
+            ]
+          ]
+        }
+      },
+      "windows_all": {
+        "majority": {
+          "n": 930,
+          "accuracy": 0.4172043010752688,
+          "macro_precision": 0.13906810035842293,
+          "macro_recall": 0.3333333333333333,
+          "macro_f1": 0.19625695498229642,
+          "anomaly_detection_recall": 0.0,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.4172043010752688,
+              "recall": 1.0,
+              "f1": 0.5887708649468892,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 238
+            },
+            "attack": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 304
+            }
+          },
+          "confusion_matrix": [
+            [
+              388,
+              0,
+              0
+            ],
+            [
+              238,
+              0,
+              0
+            ],
+            [
+              304,
+              0,
+              0
+            ]
+          ]
+        },
+        "lean_stat_rule": {
+          "n": 930,
+          "accuracy": 0.5451612903225806,
+          "macro_precision": 0.6506568957549349,
+          "macro_recall": 0.4935851985938162,
+          "macro_f1": 0.4350898956848493,
+          "anomaly_detection_recall": 0.6107011070110702,
+          "false_alarm_rate": 0.01288659793814433,
+          "per_class": {
+            "normal": {
+              "precision": 0.6447811447811448,
+              "recall": 0.9871134020618557,
+              "f1": 0.780040733197556,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.30718954248366015,
+              "recall": 0.3949579831932773,
+              "f1": 0.34558823529411764,
+              "support": 238
+            },
+            "attack": {
+              "precision": 1.0,
+              "recall": 0.09868421052631579,
+              "f1": 0.17964071856287425,
+              "support": 304
+            }
+          },
+          "confusion_matrix": [
+            [
+              383,
+              5,
+              0
+            ],
+            [
+              144,
+              94,
+              0
+            ],
+            [
+              67,
+              207,
+              30
+            ]
+          ]
+        },
+        "behaviour_rules": {
+          "n": 930,
+          "accuracy": 0.8010752688172043,
+          "macro_precision": 0.8223992158227961,
+          "macro_recall": 0.7694788441692467,
+          "macro_f1": 0.7798337622481339,
+          "anomaly_detection_recall": 0.7675276752767528,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.754863813229572,
+              "recall": 1.0,
+              "f1": 0.8603104212860311,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.7170731707317073,
+              "recall": 0.6176470588235294,
+              "f1": 0.6636568848758465,
+              "support": 238
+            },
+            "attack": {
+              "precision": 0.995260663507109,
+              "recall": 0.6907894736842105,
+              "f1": 0.8155339805825242,
+              "support": 304
+            }
+          },
+          "confusion_matrix": [
+            [
+              388,
+              0,
+              0
+            ],
+            [
+              90,
+              147,
+              1
+            ],
+            [
+              36,
+              58,
+              210
+            ]
+          ]
+        },
+        "sequence_only": {
+          "n": 930,
+          "accuracy": 0.7096774193548387,
+          "macro_precision": 0.7227255366911344,
+          "macro_recall": 0.6774212669332519,
+          "macro_f1": 0.6847973307800402,
+          "anomaly_detection_recall": 0.6900369003690037,
+          "false_alarm_rate": 0.08505154639175258,
+          "per_class": {
+            "normal": {
+              "precision": 0.6787762906309751,
+              "recall": 0.9149484536082474,
+              "f1": 0.7793633369923162,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.6443298969072165,
+              "recall": 0.5252100840336135,
+              "f1": 0.5787037037037037,
+              "support": 238
+            },
+            "attack": {
+              "precision": 0.8450704225352113,
+              "recall": 0.5921052631578947,
+              "f1": 0.6963249516441006,
+              "support": 304
+            }
+          },
+          "confusion_matrix": [
+            [
+              355,
+              27,
+              6
+            ],
+            [
+              86,
+              125,
+              27
+            ],
+            [
+              82,
+              42,
+              180
+            ]
+          ]
+        },
+        "fusion": {
+          "n": 930,
+          "accuracy": 0.953763440860215,
+          "macro_precision": 0.9498181802219664,
+          "macro_recall": 0.9485939112487101,
+          "macro_f1": 0.9485016957203974,
+          "anomaly_detection_recall": 0.9760147601476015,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.9675810473815462,
+              "recall": 1.0,
+              "f1": 0.9835234474017744,
+              "support": 388
+            },
+            "fault": {
+              "precision": 0.9032258064516129,
+              "recall": 0.9411764705882353,
+              "f1": 0.9218106995884774,
+              "support": 238
+            },
+            "attack": {
+              "precision": 0.9786476868327402,
+              "recall": 0.9046052631578947,
+              "f1": 0.9401709401709402,
+              "support": 304
+            }
+          },
+          "confusion_matrix": [
+            [
+              388,
+              0,
+              0
+            ],
+            [
+              8,
+              224,
+              6
+            ],
+            [
+              5,
+              24,
+              275
+            ]
+          ]
+        }
+      },
+      "class_counts_clean": {
+        "normal": 388,
+        "fault": 189,
+        "attack": 248
+      },
+      "calibration": {
+        "ece": 0.017114835966513576,
+        "brier": 0.026822299847693822,
+        "mean_confidence": 0.9719760731243955,
+        "reliability": [
+          {
+            "bin": [
+              0.5,
+              0.6000000000000001
+            ],
+            "n": 14,
+            "mean_confidence": 0.547892039065052,
+            "accuracy": 0.9285714285714286
+          },
+          {
+            "bin": [
+              0.6000000000000001,
+              0.7000000000000001
+            ],
+            "n": 4,
+            "mean_confidence": 0.6391749366365332,
+            "accuracy": 0.75
+          },
+          {
+            "bin": [
+              0.7000000000000001,
+              0.8
+            ],
+            "n": 12,
+            "mean_confidence": 0.7396783939541463,
+            "accuracy": 0.9166666666666666
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "n": 35,
+            "mean_confidence": 0.8853834949870291,
+            "accuracy": 0.9428571428571428
+          },
+          {
+            "bin": [
+              0.9,
+              1.0
+            ],
+            "n": 760,
+            "mean_confidence": 0.9891954065554917,
+            "accuracy": 0.9947368421052631
+          }
+        ]
+      },
+      "events": {
+        "all": {
+          "n_incidents": 72,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.9027777777777778,
+          "median_delay_steps": 18.0
+        },
+        "drift": {
+          "n_incidents": 10,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.7,
+          "median_delay_steps": 22.0
+        },
+        "dropout": {
+          "n_incidents": 11,
+          "detected_frac": 1.0,
+          "type_correct_frac": 1.0,
+          "median_delay_steps": 17.0
+        },
+        "injection": {
+          "n_incidents": 8,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.875,
+          "median_delay_steps": 18.0
+        },
+        "noise_spike": {
+          "n_incidents": 6,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.8333333333333334,
+          "median_delay_steps": 15.5
+        },
+        "replay": {
+          "n_incidents": 18,
+          "detected_frac": 1.0,
+          "type_correct_frac": 1.0,
+          "median_delay_steps": 18.0
+        },
+        "spoofing": {
+          "n_incidents": 14,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.9285714285714286,
+          "median_delay_steps": 17.5
+        },
+        "stuck_at": {
+          "n_incidents": 5,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.8,
+          "median_delay_steps": 15.0
+        },
+        "false_alarm_episodes": 0,
+        "false_alarms_per_10k_normal_steps": 0.0
+      }
+    },
+    "shifted_incidents": {
+      "windows": {
+        "majority": {
+          "n": 828,
+          "accuracy": 0.5144927536231884,
+          "macro_precision": 0.1714975845410628,
+          "macro_recall": 0.3333333333333333,
+          "macro_f1": 0.22647527910685805,
+          "anomaly_detection_recall": 0.0,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.5144927536231884,
+              "recall": 1.0,
+              "f1": 0.6794258373205742,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 174
+            },
+            "attack": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 228
+            }
+          },
+          "confusion_matrix": [
+            [
+              426,
+              0,
+              0
+            ],
+            [
+              174,
+              0,
+              0
+            ],
+            [
+              228,
+              0,
+              0
+            ]
+          ]
+        },
+        "lean_stat_rule": {
+          "n": 828,
+          "accuracy": 0.6002415458937198,
+          "macro_precision": 0.3437845648604269,
+          "macro_recall": 0.46934865900383144,
+          "macro_f1": 0.39577144751199017,
+          "anomaly_detection_recall": 0.5049751243781094,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.6816,
+              "recall": 1.0,
+              "f1": 0.8106565176022835,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.3497536945812808,
+              "recall": 0.40804597701149425,
+              "f1": 0.376657824933687,
+              "support": 174
+            },
+            "attack": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 228
+            }
+          },
+          "confusion_matrix": [
+            [
+              426,
+              0,
+              0
+            ],
+            [
+              103,
+              71,
+              0
+            ],
+            [
+              96,
+              132,
+              0
+            ]
+          ]
+        },
+        "behaviour_rules": {
+          "n": 828,
+          "accuracy": 0.8043478260869565,
+          "macro_precision": 0.8748641494288639,
+          "macro_recall": 0.7350272232304901,
+          "macro_f1": 0.772202118084471,
+          "anomaly_detection_recall": 0.6343283582089553,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.743455497382199,
+              "recall": 1.0,
+              "f1": 0.8528528528528528,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.8888888888888888,
+              "recall": 0.6436781609195402,
+              "f1": 0.7466666666666667,
+              "support": 174
+            },
+            "attack": {
+              "precision": 0.9922480620155039,
+              "recall": 0.5614035087719298,
+              "f1": 0.7170868347338936,
+              "support": 228
+            }
+          },
+          "confusion_matrix": [
+            [
+              426,
+              0,
+              0
+            ],
+            [
+              61,
+              112,
+              1
+            ],
+            [
+              86,
+              14,
+              128
+            ]
+          ]
+        },
+        "sequence_only": {
+          "n": 828,
+          "accuracy": 0.7814009661835749,
+          "macro_precision": 0.7952200912546976,
+          "macro_recall": 0.6872857430933657,
+          "macro_f1": 0.7105496760718167,
+          "anomaly_detection_recall": 0.6716417910447762,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.7634408602150538,
+              "recall": 1.0,
+              "f1": 0.8658536585365854,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.7906976744186046,
+              "recall": 0.39080459770114945,
+              "f1": 0.5230769230769231,
+              "support": 174
+            },
+            "attack": {
+              "precision": 0.8315217391304348,
+              "recall": 0.6710526315789473,
+              "f1": 0.7427184466019418,
+              "support": 228
+            }
+          },
+          "confusion_matrix": [
+            [
+              426,
+              0,
+              0
+            ],
+            [
+              75,
+              68,
+              31
+            ],
+            [
+              57,
+              18,
+              153
+            ]
+          ]
+        },
+        "fusion": {
+          "n": 828,
+          "accuracy": 0.9070048309178744,
+          "macro_precision": 0.8792559350646544,
+          "macro_recall": 0.8754022420467553,
+          "macro_f1": 0.8759757945233272,
+          "anomaly_detection_recall": 0.9676616915422885,
+          "false_alarm_rate": 0.002347417840375587,
+          "per_class": {
+            "normal": {
+              "precision": 0.9703196347031964,
+              "recall": 0.9976525821596244,
+              "f1": 0.9837962962962963,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.7807486631016043,
+              "recall": 0.8390804597701149,
+              "f1": 0.8088642659279779,
+              "support": 174
+            },
+            "attack": {
+              "precision": 0.8866995073891626,
+              "recall": 0.7894736842105263,
+              "f1": 0.8352668213457076,
+              "support": 228
+            }
+          },
+          "confusion_matrix": [
+            [
+              425,
+              1,
+              0
+            ],
+            [
+              5,
+              146,
+              23
+            ],
+            [
+              8,
+              40,
+              180
+            ]
+          ]
+        }
+      },
+      "windows_all": {
+        "majority": {
+          "n": 930,
+          "accuracy": 0.45806451612903226,
+          "macro_precision": 0.15268817204301074,
+          "macro_recall": 0.3333333333333333,
+          "macro_f1": 0.2094395280235988,
+          "anomaly_detection_recall": 0.0,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.45806451612903226,
+              "recall": 1.0,
+              "f1": 0.6283185840707964,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 223
+            },
+            "attack": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 281
+            }
+          },
+          "confusion_matrix": [
+            [
+              426,
+              0,
+              0
+            ],
+            [
+              223,
+              0,
+              0
+            ],
+            [
+              281,
+              0,
+              0
+            ]
+          ]
+        },
+        "lean_stat_rule": {
+          "n": 930,
+          "accuracy": 0.5494623655913978,
+          "macro_precision": 0.32311730312733994,
+          "macro_recall": 0.46038863976083705,
+          "macro_f1": 0.37673758209706326,
+          "anomaly_detection_recall": 0.48412698412698413,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.6209912536443148,
+              "recall": 1.0,
+              "f1": 0.7661870503597122,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.3483606557377049,
+              "recall": 0.3811659192825112,
+              "f1": 0.3640256959314775,
+              "support": 223
+            },
+            "attack": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 281
+            }
+          },
+          "confusion_matrix": [
+            [
+              426,
+              0,
+              0
+            ],
+            [
+              138,
+              85,
+              0
+            ],
+            [
+              122,
+              159,
+              0
+            ]
+          ]
+        },
+        "behaviour_rules": {
+          "n": 930,
+          "accuracy": 0.7258064516129032,
+          "macro_precision": 0.8339044956486449,
+          "macro_recall": 0.6644963269127449,
+          "macro_f1": 0.6913040115644652,
+          "anomaly_detection_recall": 0.5317460317460317,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.6435045317220544,
+              "recall": 1.0,
+              "f1": 0.7830882352941176,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.8656716417910447,
+              "recall": 0.5201793721973094,
+              "f1": 0.6498599439775911,
+              "support": 223
+            },
+            "attack": {
+              "precision": 0.9925373134328358,
+              "recall": 0.47330960854092524,
+              "f1": 0.6409638554216868,
+              "support": 281
+            }
+          },
+          "confusion_matrix": [
+            [
+              426,
+              0,
+              0
+            ],
+            [
+              106,
+              116,
+              1
+            ],
+            [
+              130,
+              18,
+              133
+            ]
+          ]
+        },
+        "sequence_only": {
+          "n": 930,
+          "accuracy": 0.7290322580645161,
+          "macro_precision": 0.7688510850914078,
+          "macro_recall": 0.6563309555346324,
+          "macro_f1": 0.6690173210812792,
+          "anomaly_detection_recall": 0.6130952380952381,
+          "false_alarm_rate": 0.0,
+          "per_class": {
+            "normal": {
+              "precision": 0.6859903381642513,
+              "recall": 1.0,
+              "f1": 0.8137535816618912,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.7959183673469388,
+              "recall": 0.34977578475336324,
+              "f1": 0.48598130841121495,
+              "support": 223
+            },
+            "attack": {
+              "precision": 0.8246445497630331,
+              "recall": 0.6192170818505338,
+              "f1": 0.7073170731707317,
+              "support": 281
+            }
+          },
+          "confusion_matrix": [
+            [
+              426,
+              0,
+              0
+            ],
+            [
+              108,
+              78,
+              37
+            ],
+            [
+              87,
+              20,
+              174
+            ]
+          ]
+        },
+        "fusion": {
+          "n": 930,
+          "accuracy": 0.8623655913978494,
+          "macro_precision": 0.8397156381648968,
+          "macro_recall": 0.8337557184509122,
+          "macro_f1": 0.8343345865687991,
+          "anomaly_detection_recall": 0.9444444444444444,
+          "false_alarm_rate": 0.002347417840375587,
+          "per_class": {
+            "normal": {
+              "precision": 0.9381898454746137,
+              "recall": 0.9976525821596244,
+              "f1": 0.9670079635949943,
+              "support": 426
+            },
+            "fault": {
+              "precision": 0.7322175732217573,
+              "recall": 0.7847533632286996,
+              "f1": 0.7575757575757576,
+              "support": 223
+            },
+            "attack": {
+              "precision": 0.8487394957983193,
+              "recall": 0.7188612099644128,
+              "f1": 0.7784200385356455,
+              "support": 281
+            }
+          },
+          "confusion_matrix": [
+            [
+              425,
+              1,
+              0
+            ],
+            [
+              12,
+              175,
+              36
+            ],
+            [
+              16,
+              63,
+              202
+            ]
+          ]
+        }
+      },
+      "class_counts_clean": {
+        "normal": 426,
+        "fault": 174,
+        "attack": 228
+      },
+      "calibration": {
+        "ece": 0.04704157454645336,
+        "brier": 0.14123142298267968,
+        "mean_confidence": 0.9540464054643278,
+        "reliability": [
+          {
+            "bin": [
+              0.5,
+              0.6000000000000001
+            ],
+            "n": 33,
+            "mean_confidence": 0.5439412805217727,
+            "accuracy": 0.45454545454545453
+          },
+          {
+            "bin": [
+              0.6000000000000001,
+              0.7000000000000001
+            ],
+            "n": 10,
+            "mean_confidence": 0.6431502756688516,
+            "accuracy": 0.5
+          },
+          {
+            "bin": [
+              0.7000000000000001,
+              0.8
+            ],
+            "n": 20,
+            "mean_confidence": 0.7508494412566733,
+            "accuracy": 0.55
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "n": 51,
+            "mean_confidence": 0.8716540683596234,
+            "accuracy": 0.6862745098039216
+          },
+          {
+            "bin": [
+              0.9,
+              1.0
+            ],
+            "n": 714,
+            "mean_confidence": 0.9889320901947929,
+            "accuracy": 0.9593837535014006
+          }
+        ]
+      },
+      "events": {
+        "all": {
+          "n_incidents": 71,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.7323943661971831,
+          "median_delay_steps": 17.0
+        },
+        "drift": {
+          "n_incidents": 8,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.75,
+          "median_delay_steps": 20.5
+        },
+        "dropout": {
+          "n_incidents": 9,
+          "detected_frac": 1.0,
+          "type_correct_frac": 1.0,
+          "median_delay_steps": 17.0
+        },
+        "injection": {
+          "n_incidents": 15,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.8,
+          "median_delay_steps": 19.0
+        },
+        "noise_spike": {
+          "n_incidents": 10,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.6,
+          "median_delay_steps": 13.5
+        },
+        "replay": {
+          "n_incidents": 9,
+          "detected_frac": 1.0,
+          "type_correct_frac": 1.0,
+          "median_delay_steps": 15.0
+        },
+        "spoofing": {
+          "n_incidents": 14,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.42857142857142855,
+          "median_delay_steps": 14.5
+        },
+        "stuck_at": {
+          "n_incidents": 6,
+          "detected_frac": 1.0,
+          "type_correct_frac": 0.6666666666666666,
+          "median_delay_steps": 20.0
+        },
+        "false_alarm_episodes": 1,
+        "false_alarms_per_10k_normal_steps": 1.4671361502347418
+      }
+    }
+  },
+  "latency_ms_per_window": {
+    "full_pipeline_with_explanation": 20.12598799999978,
+    "lean_stat_rule_only": 0.8098940000490984,
+    "note": "single-window calls on one CPU core, replay search over 20k samples of history"
+  }
+}
