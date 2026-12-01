@@ -120,12 +120,15 @@ function Install-PythonPackages {
 function Test-Models {
     $files = 'meta.json', 'scaler.json', 'statistical_detector.joblib',
         'sequence_model.joblib', 'fusion_classifier.joblib'
-    $missing = @($files | Where-Object { -not (Test-Path (Join-Path $Legacy "artifacts\$_")) })
+    # The same folder the API loads: api\model unless TG_ARTIFACTS_DIR says otherwise.
+    $models = if ($env:TG_ARTIFACTS_DIR) { $env:TG_ARTIFACTS_DIR } else { Join-Path $Root 'api\model' }
+    $missing = @($files | Where-Object { -not (Test-Path (Join-Path $models $_)) })
     if ($missing.Count -gt 0) {
-        throw ("Trained model files are missing: $($missing -join ', ').`n" +
-            "Train them with:  cd `"$Legacy`"; .\venv\Scripts\python.exe -m src.train")
+        throw ("Trained model files are missing from $models`: $($missing -join ', ').`n" +
+            "Restore that folder, or use the detector's own model by setting`n" +
+            "`$env:TG_ARTIFACTS_DIR = `"$(Join-Path $Legacy 'artifacts')`"")
     }
-    Write-Ok 'Trained models present'
+    Write-Ok "Trained models present in $models"
 }
 
 function Get-PortOwner($Port) {

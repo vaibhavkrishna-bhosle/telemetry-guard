@@ -1,9 +1,14 @@
-"""Behaviour of the dashboard API, run against the trained artifacts in old/."""
+"""Behaviour of the dashboard API, run against the model in api/model."""
+
+import os
 
 import pytest
 from fastapi.testclient import TestClient
 
 from api.main import app
+
+# Version of the model whose measurements the project report quotes.
+REPORT_MODEL = "45c2de614d22"
 
 
 @pytest.fixture(scope="module")
@@ -24,8 +29,11 @@ def send(client, choice, channels="auto"):
 
 
 def test_existing_service_routes_still_work(client):
-    assert client.get("/health").json()["model_loaded"] is True
+    health = client.get("/health").json()
+    assert health["model_loaded"] is True
     assert client.get("/meta").json()["n_channels"] == 6
+    if "TG_ARTIFACTS_DIR" not in os.environ:
+        assert health["model_version"] == REPORT_MODEL
 
 
 def test_request_returns_window_and_justified_verdict(client, monkeypatch):

@@ -5,6 +5,9 @@ used unchanged) with ``/sim`` routes added for what the Streamlit dashboard did
 inside its own process: generating telemetry windows, playing the scripted
 time-lapse scenarios, stepping a continuous stream and tuning a single window.
 
+It serves the model the project report measured, kept in ``api/model``, so
+screens and report agree. Set ``TG_ARTIFACTS_DIR`` to serve another one.
+
 Run from the project root:
 
     npm run api
@@ -42,8 +45,11 @@ from src.serve import (  # noqa: E402
     diagnosis_to_json,
 )
 
-from src import preprocess, simulate  # noqa: E402
+from src import preprocess, serve, simulate  # noqa: E402
 from src import timelapse as tl  # noqa: E402
+
+# The service reads this when it starts; TG_ARTIFACTS_DIR still takes priority.
+serve.ARTIFACTS_DIR = ROOT / "api" / "model"
 
 # choice -> (anomaly type, pattern, title)
 REQUEST_TYPES = {

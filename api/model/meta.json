@@ -1,0 +1,69 @@
+{
+  "model_version": "45c2de614d22",
+  "created_at": "2026-12-01T06:58:55+00:00",
+  "data_source": "simulated",
+  "training_data_hash": "c855a2e64d77fc6f",
+  "n_steps": 20000,
+  "n_channels": 6,
+  "channel_cols": [
+    "ch_0",
+    "ch_1",
+    "ch_2",
+    "ch_3",
+    "ch_4",
+    "ch_5"
+  ],
+  "fault_ratio": 0.15,
+  "attack_ratio": 0.15,
+  "seed": 42,
+  "stream_seeds": [
+    42,
+    1042,
+    2042,
+    3042
+  ],
+  "window_size": 64,
+  "stride": 16,
+  "context_len": 256,
+  "test_size": 0.2,
+  "split": "chronological per stream, gap = window_size",
+  "min_anomaly_frac": 0.25,
+  "oof_folds": 3,
+  "sequence_backend": "torch",
+  "fusion_features": [
+    "stat_score",
+    "seq_p_normal",
+    "seq_p_fault",
+    "seq_p_attack",
+    "rule_score",
+    "has_context",
+    "bh_missing_max",
+    "bh_repeat_max",
+    "bh_smooth_max",
+    "bh_level_max",
+    "bh_peak_max",
+    "bh_hf_ratio_max",
+    "bh_tone_score",
+    "bh_broadband_score",
+    "bh_drift_score",
+    "bh_replay_frac",
+    "bh_n_attack",
+    "bh_n_fault",
+    "bh_attack_strength",
+    "bh_fault_strength"
+  ],
+  "n_train_windows": 3584,
+  "train_label_counts": {
+    "normal": 1844,
+    "fault": 848,
+    "attack": 892
+  },
+  "library_versions": {
+    "python": "3.14.4",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu"
+  },
+  "train_seconds": 87.7
+}

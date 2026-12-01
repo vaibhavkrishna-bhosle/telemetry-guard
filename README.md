@@ -15,6 +15,11 @@ The Python environment (`old/telemetry-guard/venv`) is not in the repository.
 The backend imports the detector from `old/telemetry-guard` and does not change
 it, so that folder has to stay where it is.
 
+The dashboard serves the model in `api/model` (version `45c2de614d22`, the one
+the project report measured). Retraining in `old/telemetry-guard` does not change
+it; set `TG_ARTIFACTS_DIR` to serve another model folder. The model was saved
+with scikit-learn 1.9.1, so another version prints a warning when loading it.
+
 ## Run it
 
 Right-click `start.ps1` and choose **Run with PowerShell**, or from this folder:
